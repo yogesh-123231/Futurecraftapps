@@ -1,0 +1,10 @@
+@import "../styles/tokens.css";
+@import "../styles/animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--color-ink); }
