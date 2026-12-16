@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import { siteConfig } from "@/config/site";
+import { contact } from "../data/contact.content";
+
+function Field({ label, name, type = "text", required = true, multiline = false }) {
+  const base =
+    "mt-3 block w-full border-0 border-b border-white/35 bg-transparent py-2 text-base text-white outline-none transition-colors focus:border-lime";
+  return (
+    <label className="block w-full">
+      <span className="flex justify-between text-[11px] uppercase tracking-[2px] text-[#c9d2d4]">
+        <span>{label}</span>
+        <span aria-hidden="true">*</span>
+      </span>
+      {multiline ? (
+        <textarea name={name} required={required} rows={2} className={`${base} resize-none`} />
+      ) : (
+        <input name={name} type={type} required={required} className={base} />
+      )}
+    </label>
+  );
+}
+
+/**
+ * No backend yet: on submit we open the visitor's mail app with the message pre-filled.
+ * Swap the body of onSubmit for a fetch() to an API route / email service when ready.
+ */
+export default function ContactForm() {
+  const [sent, setSent] = useState(false);
+
+  function onSubmit(e) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const body = `Name: ${f.get("name")}\nEmail: ${f.get("email")}\nPhone: ${f.get("phone") || "-"}\n\n${f.get("message")}`;
+    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent("Message from futurecraftapps.com")}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(18px,4svh,40px)]">
+      <Field label={contact.fields.name} name="name" />
+      <div className="flex gap-8 max-[600px]:flex-col max-[600px]:gap-[clamp(18px,4svh,40px)]">
+        <Field label={contact.fields.email} name="email" type="email" />
+        <Field label={contact.fields.phone} name="phone" type="tel" required={false} />
+      </div>
+      <Field label={contact.fields.message} name="message" multiline />
+      <div className="flex items-center justify-end gap-5">
+        {sent && <span className="text-sm text-[#c9d2d4]">Opening your mail app…</span>}
+        <button
+          type="submit"
+          aria-label="Send message"
+          className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110"
+        >
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b1b1f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-6-6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,10 @@
+export const siteConfig = {
+  name: "FutureCraft Apps",
+  shortName: "FutureCraft",
+  description:
+    "Creating amazing digital products engineered to fulfil all your personal and professional needs. Excelled, Upsheet and EasyTable.",
+  email: "support@futurecraftapps.com",
+  playStoreUrl: "https://play.google.com/store/apps/dev?id=8681959526553483080",
+  feedbackMailto: "mailto:support@futurecraftapps.com?subject=feedback",
+  year: 2024,
+};
