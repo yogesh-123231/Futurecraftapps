@@ -36,7 +36,7 @@ export default function AppsCarousel() {
 
   return (
     <div ref={trackRef} className="relative hidden max-[900px]:block" style={{ height: `${(apps.length + 1) * 100}svh` }}>
-      <div className="sticky top-[76px] h-[calc(100svh-96px)] min-h-[520px] overflow-hidden">
+      <div className="sticky top-4 h-[calc(100svh-32px)] min-h-[520px] overflow-hidden">
         {apps.map((app, i) => (
           <div key={app.slug} ref={(el) => (slides.current[i] = el)} className="absolute inset-0 will-change-transform">
             <AppPanel app={app} index={i} total={apps.length} variant="slide" />

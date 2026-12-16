@@ -6,5 +6,5 @@ export const siteConfig = {
   email: "support@futurecraftapps.com",
   playStoreUrl: "https://play.google.com/store/apps/dev?id=8681959526553483080",
   feedbackMailto: "mailto:support@futurecraftapps.com?subject=feedback",
-  year: 2024,
+  year: 2026,
 };

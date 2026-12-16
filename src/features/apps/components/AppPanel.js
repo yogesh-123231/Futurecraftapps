@@ -1,9 +1,10 @@
 import { CountUp, Reveal, Tilt } from "@/components/motion";
-import { Icon, Sparkle } from "@/components/ui";
+import { Icon, PlayButton, Sparkle } from "@/components/ui";
 import ExcelMock from "./mocks/ExcelMock";
 import ScanMock from "./mocks/ScanMock";
 import TableMock from "./mocks/TableMock";
 import MoreDock from "./MoreDock";
+import FitPhone from "./FitPhone";
 
 const mocks = { excel: ExcelMock, scan: ScanMock, table: TableMock };
 // floating tags sit around the phone, never on top of it
@@ -30,7 +31,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
 
   const articleClass = slide
     ? "absolute inset-0 flex flex-col overflow-hidden rounded-[28px] p-5"
-    : "sticky grid h-[calc(100svh-150px)] max-h-[800px] min-h-[560px] grid-cols-[1.05fr_1fr] gap-8 overflow-hidden rounded-[40px] p-[clamp(28px,4.5svh,52px)] shadow-[0_-24px_60px_rgba(0,0,0,.45)] [transform:translateZ(0)]";
+    : "sticky grid h-[calc(100svh-64px)] max-h-[860px] min-h-[560px] grid-cols-[1.05fr_1fr] gap-8 overflow-hidden rounded-[40px] p-[clamp(28px,4.5svh,52px)] shadow-[0_-24px_60px_rgba(0,0,0,.45)] [transform:translateZ(0)]";
 
   return (
     <article
@@ -38,7 +39,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
       style={{
         background: theme.bg,
         color: theme.ink,
-        ...(slide ? {} : { top: `${84 + index * 16}px`, zIndex: index + 1 }),
+        ...(slide ? {} : { top: `${16 + index * 16}px`, zIndex: index + 1 }),
       }}
     >
       {slide && (
@@ -77,14 +78,14 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
           <p className={`mb-0 mt-3 font-bold ${slide ? "text-base" : "text-xl"}`}>{app.tagline}</p>
           <p
             className={`m-0 mt-3 ${
-              slide ? "line-clamp-4 text-[14px] leading-[1.5]" : "max-w-[560px] text-[16px] leading-[1.6]"
+              slide ? "line-clamp-3 min-h-[4.5em] text-[14px] leading-[1.5]" : "max-w-[560px] text-[16px] leading-[1.6]"
             }`}
           >
             {app.longDescription}
           </p>
         </Rise>
 
-        <Rise slide={slide} delay={120} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-[900px]:mt-3">
+        <Rise slide={slide} delay={120} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-[900px]:mt-3 max-[900px]:flex-col max-[900px]:items-start">
           <div className="whitespace-nowrap">
             <CountUp
               value={app.downloads}
@@ -92,33 +93,25 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
             />
             <span className="ml-2 text-sm font-bold">downloads</span>
           </div>
-          <a
-            href={app.playUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[15px] font-bold text-white transition-transform duration-200 hover:scale-105"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 3l15 9-15 9z" fill="#c6f432" />
-            </svg>
-            Get it on Google Play
-          </a>
+         <PlayButton href={app.playUrl} />
         </Rise>
 
         <Rise slide={slide} delay={200}>
-          <MoreDock items={app.more} size={slide ? 44 : 56} ink={theme.ink} />
+         <div className={slide ? "flow-root h-[76px]" : ""}>
+  <MoreDock items={app.more} size={slide ? 40 : 56} ink={theme.ink} />
+</div>
         </Rise>
       </div>
 
       {/* ---------- stage ---------- */}
       {slide ? (
-        <div className="relative z-[1] mt-3 flex min-h-[90px] flex-1 justify-center overflow-hidden">
-          <div className="shrink-0 origin-top scale-[.82]">
-            <Mock fixed />
-          </div>
-        </div>
+       <div className="relative z-[1] -mx-5 -mb-5 mt-3 flex min-h-[90px] flex-1 justify-center overflow-hidden">
+  <div className="shrink-0 origin-top scale-90">
+    <Mock fixed />
+  </div>
+</div>
       ) : (
-        <div className="relative flex min-h-0 items-center justify-center">
+       <div className="relative -my-3 flex min-h-0 items-center justify-center">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute select-none font-display text-[min(460px,54svh)] leading-none text-transparent [-webkit-text-stroke:3px_rgba(11,27,31,.16)]"
@@ -136,9 +129,11 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
               {f}
             </div>
           ))}
-          <Tilt className="relative z-[2]">
-            <Mock />
-          </Tilt>
+          <FitPhone>
+  <Tilt>
+    <Mock />
+  </Tilt>
+</FitPhone>
         </div>
       )}
     </article>
