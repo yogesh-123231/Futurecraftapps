@@ -12,6 +12,7 @@ export const routes = {
  */
 export const hiddenLegalPaths = [
   "/easytable/privacy_policy",
+  "/easytable/termsofuse",
   "/markeasy/terms-of-use",
   "/markeasy/privacy-policy",
   "/shiftwise/privacy-policy",

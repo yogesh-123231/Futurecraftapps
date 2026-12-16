@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { siteConfig } from "@/config/site";
+import { contactFormEmail, siteConfig } from "@/config/site";
 import { contact } from "../data/contact.content";
 
 function Field({ label, name, type = "text", required = true, multiline = false }) {
@@ -22,23 +22,53 @@ function Field({ label, name, type = "text", required = true, multiline = false 
   );
 }
 
-/**
- * No backend yet: on submit we open the visitor's mail app with the message pre-filled.
- * Swap the body of onSubmit for a fetch() to an API route / email service when ready.
- */
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const sending = status === "sending" || status === "waiting";
+  const showFallback = ["error", "unconfirmed", "activation"].includes(status);
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const body = `Name: ${f.get("name")}\nEmail: ${f.get("email")}\nPhone: ${f.get("phone") || "-"}\n\n${f.get("message")}`;
-    window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent("Message from futurecraftapps.com")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (sending) return;
+
+    const form = e.currentTarget;
+    // Form encoding lets the browser send the POST without a separate CORS preflight.
+    const fields = new URLSearchParams(new FormData(form));
+    fields.set("_subject", "feedback");
+    const controller = new AbortController();
+    const waiting = setTimeout(() => setStatus("waiting"), 12000);
+    const timeout = setTimeout(() => controller.abort(), 120000);
+    setStatus("sending");
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${contactFormEmail}`, {
+        method: "POST",
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+        body: fields,
+      });
+      const { success, message } = await response.json();
+      if (/activat(?:e|ion)/i.test(message)) {
+        setStatus("activation");
+        return;
+      }
+      if (!response.ok || (success !== true && success !== "true")) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("success");
+    } catch {
+      // The provider may have accepted the POST even if its response was lost.
+      setStatus("unconfirmed");
+    } finally {
+      clearTimeout(waiting);
+      clearTimeout(timeout);
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(14px,3.2svh,40px)]">
+      <input type="text" name="_honey" className="hidden" autoComplete="off" tabIndex={-1} />
       <Field label={contact.fields.name} name="name" />
       <div className="flex gap-8 max-[600px]:flex-col max-[600px]:gap-[clamp(14px,3.2svh,40px)]">
         <Field label={contact.fields.email} name="email" type="email" />
@@ -46,11 +76,21 @@ export default function ContactForm() {
       </div>
       <Field label={contact.fields.message} name="message" multiline />
       <div className="flex items-center justify-end gap-5">
-        {sent && <span className="text-sm text-[#c9d2d4]">Opening your mail app…</span>}
+        <span role="status" className="min-w-0 break-words text-sm text-[#c9d2d4]">
+          {sending && contact[status]}
+          {status === "success" && contact.success}
+          {showFallback && (
+            <>
+              {contact[status]}{" "}
+              <a href={siteConfig.feedbackMailto} className="text-lime underline">{siteConfig.email}</a>
+            </>
+          )}
+        </span>
         <button
           type="submit"
-          aria-label="Send message"
-          className="flex h-[clamp(56px,8svh,72px)] w-[clamp(56px,8svh,72px)] items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110"
+          disabled={sending}
+          aria-label={contact.submit}
+          className="flex h-[clamp(56px,8svh,72px)] w-[clamp(56px,8svh,72px)] shrink-0 items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110 disabled:cursor-wait disabled:opacity-60"
         >
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b1b1f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 12h16m-6-6l6 6-6 6" />

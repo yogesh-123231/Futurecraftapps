@@ -48,7 +48,7 @@ App panel pastels: Excelled `#b9f0c8`/`#1f8a4c`, Upsheet `#ffc9c2`/`#d23b3b`, Ea
 4. **StatsBand** (teal): 1.3M+. (The old "Built for getting things done" features section was deleted on purpose; do not re-add.)
 5. **AboutSection** (lime): inspired by a reference poster ("about us." giant tight lowercase type + "nice to meet you" text block). Photo replaced by drifting blurred colour orbs, barcode strip (nod to Upsheet), glass text card, floating value chips.
 6. **TestimonialsStage** (white) fills one desktop screen. The four cards enter once from left, top, right and bottom when the section appears, then float around the large Testimonials heading. On mobile, equal-height speech bubbles with initials loop left in two identical groups. Touch pauses the row. The duplicate group is hidden from assistive technology. Reduced motion shows static cards with manual horizontal scrolling on mobile. Only Gitanjali Behera has a source in the data.
-7. **ContactSection** (ink, id `talk`): inspired by a reference "LET'S GET IN TOUCH" layout: giant Anton title (TOUCH in lime) with a lime circle + outlined half-disc, right side underline-only form (Full name, Email, Phone, Message, lime circle arrow button) and email / Google Play info. No backend: submit opens the visitor's mail app pre-filled (swap for an API call later). **The contact section + footer together fill exactly one screen on desktop** (`min-h-[calc(100svh-88px)]` + 88px footer; title sized with `svh`). **Footer** (ink): "Find our apps on Google Play", "© 2024 Future Craft Apps", "Mail us: support@futurecraftapps.com" (mailto with `?subject=feedback`).
+7. **ContactSection** (ink, id `talk`): inspired by a reference "LET'S GET IN TOUCH" layout: giant Anton title (TOUCH in lime) with a lime circle + outlined half-disc, right side underline-only form (Full name, Email, Phone, Message, lime circle arrow button) and email / Google Play info. The form sends name, email, phone, message, the `_honey` honeypot and subject `feedback` to FormSubmit via a form-encoded AJAX POST that accepts JSON and avoids a separate browser preflight. Set `NEXT_PUBLIC_CONTACT_FORM_EMAIL` at build time to override the recipient. It defaults to `siteConfig.email`, which remains the public contact and fallback link. The button is disabled while sending. Only a successful response clears the fields. Activation requests and unconfirmed delivery (including a two-minute timeout) preserve the message and show the direct contact link. There is no automatic retry. **The contact section + footer together fill exactly one screen on desktop** (`min-h-[calc(100svh-88px)]` + 88px footer; title sized with `svh`). **Footer** (ink): "Find our apps on Google Play", "© 2024 Future Craft Apps", "Mail us: support@futurecraftapps.com" (mailto with `?subject=feedback`).
 
 ## 5. Architecture (feature-based)
 ```
@@ -66,7 +66,7 @@ Rules: pages stay thin; features import other features only via their `index.js`
 Path alias: `@/*` -> `src/*`.
 
 ## 5b. Hidden legal pages (IMPORTANT)
-Five routes exist only as direct URLs for app-store listings, mirroring the old site: `/easytable/privacy_policy`, `/markeasy/terms-of-use`, `/markeasy/privacy-policy`, `/shiftwise/privacy-policy`, `/shiftwise/termsofuse`. Content lives in `features/legal/data/legal.content.js` (placeholder text; real policy text still to be added). **Never link them from the navbar, footer or anywhere, and never redirect to them.** The list is documented in `lib/routes.js` (`hiddenLegalPaths`).
+Six routes exist only as direct URLs for app-store listings, mirroring the old site: `/easytable/privacy_policy`, `/easytable/termsofuse`, `/markeasy/terms-of-use`, `/markeasy/privacy-policy`, `/shiftwise/privacy-policy`, `/shiftwise/termsofuse`. Content lives in `features/legal/data/legal.content.js`. EasyTable terms use the shared terms template dated 27 March 2025. Legal headers and body content use the Navbar container (1280px maximum with 32px side padding, 16px at 640px and below). Body text is left-aligned, capped at 820px and preserves line breaks. **Never link them from the navbar, footer or anywhere, and never redirect to them.** The list is documented in `lib/routes.js` (`hiddenLegalPaths`).
 
 ## 5c. Responsive rules
 Breakpoints: `max-[900px]` = tablet/mobile layout, `max-[640px]` = small phones. Use `svh` (not `vh`) for full-screen sections. CSS switches between desktop and mobile layouts for apps and testimonials. Neither mobile section pins to the viewport.
@@ -77,7 +77,7 @@ Verified with `npm run build` and `npm run lint` (clean). Not yet visually QA'd 
 
 ## 7. TODO / next
 - Replace CSS phone screens with real app screenshots (`public/images/apps/*`) if desired.
-- Contact form currently uses mailto; add a real backend/email service.
+- Confirm the FormSubmit activation email for the recipient on first use and verify delivery.
 - Privacy policy text; SEO/OG image; analytics.
 - Mobile polish pass; optional page-load intro animation; optional nav scroll-spy.
 

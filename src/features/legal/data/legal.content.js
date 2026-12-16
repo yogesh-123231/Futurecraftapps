@@ -144,6 +144,12 @@ ${appleEula}`,
 export const legalDocs = {
   /* ---------------- EASYTABLE ---------------- */
 
+  "easytable-terms": {
+    app: "EasyTable",
+    title: "Terms of Use",
+    sections: createTermsOfUse("EasyTable", "27 March 2025"),
+  },
+
   "easytable-privacy": {
     app: "EasyTable",
     title: "Privacy Policy",
