@@ -22,8 +22,9 @@ export default function CountUp({ value, duration = 1800, className = "" }) {
   }, [inView, value, duration]);
 
   return (
-    <span ref={ref} className={className}>
-      {n.toLocaleString("en-IN")}
+    <span ref={ref} className={`relative inline-block whitespace-nowrap ${className}`}>
+      <span className="opacity-0">{value.toLocaleString("en-IN")}</span>
+      <span aria-hidden="true" className="absolute inset-0 text-right">{n.toLocaleString("en-IN")}</span>
     </span>
   );
 }

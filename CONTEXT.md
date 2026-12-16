@@ -41,13 +41,13 @@ App panel pastels: Excelled `#b9f0c8`/`#1f8a4c`, Upsheet `#ffc9c2`/`#d23b3b`, Ea
 ## 4. Page structure (src/features/home/components/HomePage.js)
 1. **Hero** (lilac + dot grid): giant "IDEAS" / "APPS" behind a floating phone, floating chips, stat, CTA.
 2. **MarqueeStrip**: two seamless infinite rows moving in opposite directions (lime/ink), 14 highlights (Excel editor, Smart timetables, Inventory management, Budget planner, Attendance/Expense/Timesheet tracker, PDF export, Custom templates, Schedule maker, Barcode scanning...). Lists live in `home.content.js -> marqueeRows`; each group must be wider than the screen so the loop has no gap.
-3. **AppsShowcase** (ink): **each card fits one screen** (`h-[calc(100svh-190px)]`) so the Google Play button is always visible.
+3. **AppsShowcase** (ink) reserves the final Indian-formatted counter width to keep the downloads label still.
    - Desktop (>900px): 3 sticky stacking panels (`AppsStack`), CSS-drawn animated phone per app, tilt, count-up, giant outlined letter, floating chips.
-   - Mobile (<=900px): `AppsCarousel` pins the section and scroll moves horizontally: the current card slides LEFT as the next arrives from the right; reverses on scroll up.
+   - Mobile (<=900px) uses AppsList with three equal-height, evenly spaced cards and centered, fully visible phones. No pinning, reveal, dots or scroll hint. Counts and phone screens still animate.
    - **"More from the studio" dock**: real Google Play icons (hotlinked from play-lh.googleusercontent.com, letter-tile fallback via `AppLogo`) for Excelled (5 apps) and Upsheet (3 apps); EasyTable has none. Data in `features/apps/data/apps.js`.
 4. **StatsBand** (teal): 1.3M+. (The old "Built for getting things done" features section was deleted on purpose; do not re-add.)
 5. **AboutSection** (lime): inspired by a reference poster ("about us." giant tight lowercase type + "nice to meet you" text block). Photo replaced by drifting blurred colour orbs, barcode strip (nod to Upsheet), glass text card, floating value chips.
-6. **TestimonialsStage** (white): inspired by a reference where "Testimonials" is giant background text and cards overlap it. The word stays fixed; the 4 cards **fly in as you scroll (left, top, right, bottom), float, and fly back out the same way when scrolling up**. On mobile one card at a time enters from its side and leaves as the next arrives. Card 4 is a real public Google Play review (Gitanjali Behera), replace/confirm as needed (scroll-progress driven via `hooks/useScrollProgress`, sticky stage).
+6. **TestimonialsStage** (white) fills one desktop screen. The four cards enter once from left, top, right and bottom when the section appears, then float around the large Testimonials heading. On mobile, equal-height speech bubbles with initials loop left in two identical groups. Touch pauses the row. The duplicate group is hidden from assistive technology. Reduced motion shows static cards with manual horizontal scrolling on mobile. Only Gitanjali Behera has a source in the data.
 7. **ContactSection** (ink, id `talk`): inspired by a reference "LET'S GET IN TOUCH" layout: giant Anton title (TOUCH in lime) with a lime circle + outlined half-disc, right side underline-only form (Full name, Email, Phone, Message, lime circle arrow button) and email / Google Play info. No backend: submit opens the visitor's mail app pre-filled (swap for an API call later). **The contact section + footer together fill exactly one screen on desktop** (`min-h-[calc(100svh-88px)]` + 88px footer; title sized with `svh`). **Footer** (ink): "Find our apps on Google Play", "© 2024 Future Craft Apps", "Mail us: support@futurecraftapps.com" (mailto with `?subject=feedback`).
 
 ## 5. Architecture (feature-based)
@@ -59,7 +59,7 @@ src/
   components/     shared only: layout/ (Navbar, Footer), ui/ (Button, Section, SectionTitle, Icon, IconTile, Sparkle), motion/ (Reveal, Marquee, CountUp, Tilt)
   config/         site.js, navigation.js
   styles/         tokens.css, animations.css
-  hooks/          useInView, useScrollProgress
+  hooks/          useInView
   lib/            routes.js, icons.js, seo.js
 ```
 Rules: pages stay thin; features import other features only via their `index.js`; shared `components/` contain no feature content; **all copy lives in `data/*.js`, not JSX**; colours only via tokens; new Tailwind keyframes go in `tailwind.config.js`.
@@ -69,7 +69,7 @@ Path alias: `@/*` -> `src/*`.
 Five routes exist only as direct URLs for app-store listings, mirroring the old site: `/easytable/privacy_policy`, `/markeasy/terms-of-use`, `/markeasy/privacy-policy`, `/shiftwise/privacy-policy`, `/shiftwise/termsofuse`. Content lives in `features/legal/data/legal.content.js` (placeholder text; real policy text still to be added). **Never link them from the navbar, footer or anywhere, and never redirect to them.** The list is documented in `lib/routes.js` (`hiddenLegalPaths`).
 
 ## 5c. Responsive rules
-Breakpoints: `max-[900px]` = tablet/mobile layout, `max-[640px]` = small phones. Use `svh` (not `vh`) for full-screen sections. Mobile uses scroll-driven sticky stages (apps carousel, testimonials) instead of the desktop stacking/overlap layouts; both variants are rendered and toggled by CSS.
+Breakpoints: `max-[900px]` = tablet/mobile layout, `max-[640px]` = small phones. Use `svh` (not `vh`) for full-screen sections. CSS switches between desktop and mobile layouts for apps and testimonials. Neither mobile section pins to the viewport.
 
 ## 6. Status
 Done: structure, Hero, Marquee, Apps stack, Stats, About, Testimonials stage, Contact section, Footer, starter pages (`/apps`, `/apps/[slug]`, `/contact`, `/privacy-policy`).

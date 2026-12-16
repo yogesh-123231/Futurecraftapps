@@ -1,3 +1,9 @@
+export const testimonialCopy = {
+  title: "Testimonials",
+  mobileTitle: "What our customers are saying",
+  stars: "5 out of 5 stars",
+};
+
 export const testimonials = [
   {
     name: "Karthik D",

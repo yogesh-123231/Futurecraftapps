@@ -10,9 +10,8 @@ const mocks = { excel: ExcelMock, scan: ScanMock, table: TableMock };
 // floating tags sit around the phone, never on top of it
 const chipSpots = ["left-[2%] top-[10%]", "right-[0%] top-[36%]", "left-[3%] bottom-[8%]"];
 
-/** Reveal-on-scroll on desktop; plain wrapper inside the mobile slider. */
-function Rise({ slide, delay = 0, className = "", children }) {
-  if (slide) return <div className={className}>{children}</div>;
+function Rise({ mobile, delay = 0, className = "", children }) {
+  if (mobile) return <div className={className}>{children}</div>;
   return (
     <Reveal delay={delay} className={className}>
       {children}
@@ -20,17 +19,12 @@ function Rise({ slide, delay = 0, className = "", children }) {
   );
 }
 
-/**
- * variant "stack": desktop sticky stacking card, sized to fit one screen.
- * variant "slide": mobile card that slides left as the next one arrives (see AppsCarousel).
- */
-export default function AppPanel({ app, index, total, variant = "stack" }) {
-  const slide = variant === "slide";
+export default function AppPanel({ app, index, total, mobile = false }) {
   const { theme } = app;
   const Mock = mocks[app.mock];
 
-  const articleClass = slide
-    ? "absolute inset-0 flex flex-col overflow-hidden rounded-[28px] p-5"
+  const articleClass = mobile
+    ? "relative flex flex-col justify-between gap-6 overflow-hidden rounded-[28px] p-5 max-[350px]:px-4"
     : "sticky grid h-[calc(100svh-64px)] max-h-[860px] min-h-[560px] grid-cols-[1.05fr_1fr] gap-8 overflow-hidden rounded-[40px] p-[clamp(28px,4.5svh,52px)] shadow-[0_-24px_60px_rgba(0,0,0,.45)] [transform:translateZ(0)]";
 
   return (
@@ -39,10 +33,10 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
       style={{
         background: theme.bg,
         color: theme.ink,
-        ...(slide ? {} : { top: `${16 + index * 16}px`, zIndex: index + 1 }),
+        ...(mobile ? {} : { top: `${16 + index * 16}px`, zIndex: index + 1 }),
       }}
     >
-      {slide && (
+      {mobile && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-4 bottom-0 select-none font-display text-[240px] leading-none text-transparent [-webkit-text-stroke:2px_rgba(11,27,31,.14)]"
@@ -52,66 +46,64 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
       )}
 
       {/* ---------- copy: three groups with even spacing ---------- */}
-      <div className={`relative z-[2] flex flex-col ${slide ? "" : "justify-center"}`}>
-        <Rise slide={slide}>
+      <div className={`relative z-[2] flex flex-col ${mobile ? "" : "justify-center"}`}>
+        <Rise mobile={mobile}>
           <span
             className="inline-block rounded-full border-2 px-3 py-0.5 text-sm font-bold"
             style={{ borderColor: theme.ink }}
           >
             0{index + 1} / 0{total}
           </span>
-          <div className={`flex items-center gap-3 ${slide ? "mt-3" : "mt-5"}`}>
+          <div className={`flex items-center gap-3 ${mobile ? "mt-3" : "mt-5"}`}>
             <div
-              className={`flex shrink-0 items-center justify-center rounded-2xl ${slide ? "h-11 w-11" : "h-14 w-14"}`}
+              className={`flex shrink-0 items-center justify-center rounded-2xl ${mobile ? "h-11 w-11" : "h-14 w-14"}`}
               style={{ background: theme.accent }}
             >
-              <Icon name={app.icon} size={slide ? 24 : 30} color="#fff" />
+              <Icon name={app.icon} size={mobile ? 24 : 30} color="#fff" />
             </div>
             <h3
               className={`m-0 font-display font-normal leading-none ${
-                slide ? "text-[clamp(44px,15vw,64px)]" : "text-[clamp(52px,min(7vw,11svh),100px)]"
+                mobile ? "text-[clamp(44px,15vw,64px)]" : "text-[clamp(52px,min(7vw,11svh),100px)]"
               }`}
             >
               {app.name}
             </h3>
           </div>
-          <p className={`mb-0 mt-3 font-bold ${slide ? "text-base" : "text-xl"}`}>{app.tagline}</p>
+          <p className={`mb-0 mt-3 font-bold ${mobile ? "text-base" : "text-xl"}`}>{app.tagline}</p>
           <p
             className={`m-0 mt-3 ${
-              slide ? "line-clamp-3 min-h-[4.5em] text-[14px] leading-[1.5]" : "max-w-[560px] text-[16px] leading-[1.6]"
+              mobile ? "line-clamp-3 min-h-[4.5em] text-[14px] leading-[1.5]" : "max-w-[560px] text-[16px] leading-[1.6]"
             }`}
           >
             {app.longDescription}
           </p>
         </Rise>
 
-        <Rise slide={slide} delay={120} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-[900px]:mt-3 max-[900px]:flex-col max-[900px]:items-start">
+        <Rise mobile={mobile} delay={120} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-[900px]:mt-3 max-[900px]:flex-col max-[900px]:items-start">
           <div className="whitespace-nowrap">
             <CountUp
               value={app.downloads}
-              className={`font-display leading-none ${slide ? "text-[34px]" : "text-[clamp(40px,6.5svh,56px)]"}`}
+              className={`font-display leading-none ${mobile ? "text-[34px]" : "text-[clamp(40px,6.5svh,56px)]"}`}
             />
             <span className="ml-2 text-sm font-bold">downloads</span>
           </div>
-         <PlayButton href={app.playUrl} />
+          <PlayButton href={app.playUrl} />
         </Rise>
 
-        <Rise slide={slide} delay={200}>
-         <div className={slide ? "flow-root h-[76px]" : ""}>
-  <MoreDock items={app.more} size={slide ? 40 : 56} ink={theme.ink} />
-</div>
+        <Rise mobile={mobile} delay={200}>
+          <MoreDock items={app.more} size={mobile ? 40 : 56} ink={theme.ink} />
         </Rise>
       </div>
 
       {/* ---------- stage ---------- */}
-      {slide ? (
-       <div className="relative z-[1] -mx-5 -mb-5 mt-3 flex min-h-[90px] flex-1 justify-center overflow-hidden">
-  <div className="shrink-0 origin-top scale-90">
-    <Mock fixed />
-  </div>
-</div>
+      {mobile ? (
+        <div className="relative flex h-[486px] shrink-0 justify-center">
+          <div className="shrink-0 origin-top scale-90">
+            <Mock />
+          </div>
+        </div>
       ) : (
-       <div className="relative -my-3 flex min-h-0 items-center justify-center">
+        <div className="relative -my-3 flex min-h-0 items-center justify-center">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute select-none font-display text-[min(460px,54svh)] leading-none text-transparent [-webkit-text-stroke:3px_rgba(11,27,31,.16)]"

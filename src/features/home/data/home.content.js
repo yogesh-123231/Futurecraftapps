@@ -34,6 +34,6 @@ export const marqueeRows = [
   ],
 ];
 
-export const appsSection = { titleTop: "APPS PEOPLE", titleAccent: "ACTUALLY USE." };
+export const appsSection = { scrollHint: "Scroll to explore", titleTop: "APPS PEOPLE", titleAccent: "ACTUALLY USE." };
 
 export const stats = { value: "1.3M+", label: "downloads across all apps" };
