@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contactFormEmail } from "@/config/site";
+import { web3formsKey } from "@/config/site";
 import { contact } from "../data/contact.content";
 
 function Field({ label, name, type = "text", required = true, multiline = false }) {
@@ -23,24 +23,25 @@ function Field({ label, name, type = "text", required = true, multiline = false 
 }
 
 export default function ContactForm() {
-  const [page, setPage] = useState({ next: "", sent: false });
+  const [page, setPage] = useState({ redirect: "", sent: false });
 
   useEffect(() => {
     setPage({
-      next: `${window.location.origin}/?sent=1#talk`,
+      redirect: `${window.location.origin}/?sent=1#talk`,
       sent: new URLSearchParams(window.location.search).get("sent") === "1",
     });
   }, []);
 
   return (
     <form
-      action={`https://formsubmit.co/${contactFormEmail}`}
+      action="https://api.web3forms.com/submit"
       method="POST"
       className="flex flex-col gap-[clamp(14px,3.2svh,40px)]"
     >
-      <input type="hidden" name="_subject" value="feedback" />
-      <input type="hidden" name="_next" value={page.next} />
-      <input type="text" name="_honey" className="hidden" autoComplete="off" tabIndex={-1} />
+      <input type="hidden" name="access_key" value={web3formsKey} />
+      <input type="hidden" name="subject" value="feedback" />
+      <input type="hidden" name="redirect" value={page.redirect} />
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" />
       <Field label={contact.fields.name} name="name" />
       <div className="flex gap-8 max-[600px]:flex-col max-[600px]:gap-[clamp(14px,3.2svh,40px)]">
         <Field label={contact.fields.email} name="email" type="email" />
@@ -53,6 +54,7 @@ export default function ContactForm() {
         </span>
         <button
           type="submit"
+          disabled={!page.redirect}
           aria-label={contact.submit}
           className="flex h-[clamp(56px,8svh,72px)] w-[clamp(56px,8svh,72px)] shrink-0 items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110"
         >

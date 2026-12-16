@@ -48,7 +48,7 @@ App panel pastels: Excelled `#b9f0c8`/`#1f8a4c`, Upsheet `#ffc9c2`/`#d23b3b`, Ea
 4. **StatsBand** (teal): 1.3M+. (The old "Built for getting things done" features section was deleted on purpose; do not re-add.)
 5. **AboutSection** (lime): inspired by a reference poster ("about us." giant tight lowercase type + "nice to meet you" text block). Photo replaced by drifting blurred colour orbs, barcode strip (nod to Upsheet), glass text card, floating value chips.
 6. **TestimonialsStage** (white) fills one desktop screen. The four cards enter once from left, top, right and bottom when the section appears, then float around the large Testimonials heading. On mobile, equal-height speech bubbles with initials loop left in two identical groups. Touch pauses the row. The duplicate group is hidden from assistive technology. Reduced motion shows static cards with manual horizontal scrolling on mobile. Only Gitanjali Behera has a source in the data.
-7. **ContactSection** (ink, id `talk`): inspired by a reference "LET'S GET IN TOUCH" layout: giant Anton title (TOUCH in lime) with a lime circle + outlined half-disc, right side underline-only form (Full name, Email, Phone, Message, lime circle arrow button) and email / Google Play info. The form posts name, email, phone, message, the `_honey` honeypot and subject `feedback` to FormSubmit using a standard HTML POST. The recipient is `contactFormEmail` in `src/config/site.js`. The public address remains `siteConfig.email`. The hidden `_next` field returns visitors to `/?sent=1#talk` on the current origin, where `sent=1` displays the success message. **The contact section + footer together fill exactly one screen on desktop** (`min-h-[calc(100svh-88px)]` + 88px footer; title sized with `svh`). **Footer** (ink): "Find our apps on Google Play", "© 2024 Future Craft Apps", "Mail us: support@futurecraftapps.com" (mailto with `?subject=feedback`).
+7. **ContactSection** (ink, id `talk`): inspired by a reference "LET'S GET IN TOUCH" layout: giant Anton title (TOUCH in lime) with a lime circle + outlined half-disc, right side underline-only form (Full name, Email, Phone, Message, lime circle arrow button) and email / Google Play info. The form posts name, email, phone, message, the `botcheck` checkbox honeypot, Web3Forms `access_key`, subject `feedback` and a `redirect` field to Web3Forms using a standard HTML POST. The Web3Forms key is `web3formsKey` in `src/config/site.js`. The public address remains `siteConfig.email`. The redirect returns visitors to `/?sent=1#talk` on the current origin, where `sent=1` displays the success message. The submit button remains disabled until that redirect URL is set. **The contact section + footer together fill exactly one screen on desktop** (`min-h-[calc(100svh-88px)]` + 88px footer; title sized with `svh`). **Footer** (ink): "Find our apps on Google Play", "© 2024 Future Craft Apps", "Mail us: support@futurecraftapps.com" (mailto with `?subject=feedback`).
 
 ## 5. Architecture (feature-based)
 ```
@@ -77,7 +77,7 @@ Verified with `npm run build` and `npm run lint` (clean). Not yet visually QA'd 
 
 ## 7. TODO / next
 - Replace CSS phone screens with real app screenshots (`public/images/apps/*`) if desired.
-- Confirm the FormSubmit activation email for the recipient on first use and verify delivery.
+- Verify Web3Forms delivery on first use.
 - Privacy policy text; SEO/OG image; analytics.
 - Mobile polish pass; optional page-load intro animation; optional nav scroll-spy.
 
