@@ -1,12 +1,12 @@
 import AppLogo from "./AppLogo";
 
-/** Row of app icons that lift and show a name tooltip on hover. */
+/** Row of app icons: lifts and shows a name tooltip on hover. Lives in the text column, on its own row. */
 export default function MoreDock({ items, size = 56, ink }) {
   if (!items?.length) return null;
   return (
-    <div className="mt-5 max-[900px]:mt-3">
-      <div className="mb-2.5 text-xs font-bold uppercase tracking-[2px] max-[900px]:mb-2">More from the studio</div>
-      <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+    <div className="mt-7 max-[900px]:mt-3">
+      <div className="mb-3 text-xs font-bold uppercase tracking-[2px] max-[900px]:mb-2">More from the studio</div>
+      <ul className="m-0 flex list-none flex-wrap gap-4 p-0 max-[900px]:gap-3">
         {items.map((m) => (
           <li key={m.name} className="group relative">
             <a

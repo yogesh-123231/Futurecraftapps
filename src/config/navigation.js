@@ -3,3 +3,8 @@ export const mainNav = [
   { label: "Apps", href: "/#apps" },
   { label: "Contact", href: "/#talk" },
 ];
+
+export const mobileNav = [
+  { label: "Home", href: "/" },
+  { label: "Contact", href: "/#talk" },
+];

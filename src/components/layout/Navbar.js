@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import MobileMenu from "./MobileMenu";
 
 export default function Navbar() {
   return (
@@ -20,13 +21,14 @@ export default function Navbar() {
           <span className="font-normal">Craft</span>
         </span>
       </Link>
-      <nav className="flex gap-7 text-[15px] font-semibold max-[640px]:gap-5 max-[640px]:text-sm">
+      <nav className="flex gap-7 text-[15px] font-semibold max-[640px]:hidden">
         {mainNav.map((item) => (
-          <Link key={item.label} href={item.href} className={item.hideOnMobile ? "max-[640px]:hidden" : ""}>
+          <Link key={item.label} href={item.href}>
             {item.label}
           </Link>
         ))}
       </nav>
+      <MobileMenu className="hidden max-[640px]:block" />
     </header>
   );
 }

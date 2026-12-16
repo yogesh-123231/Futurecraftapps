@@ -5,9 +5,9 @@ export const hero = {
   cta: { label: "Explore our apps", href: "/#apps" },
   sideNote: "Spreadsheets, sheets and schedules. All in your pocket.",
   stat: { value: "1.3M+", label: "downloads on Google Play" },
-  chips: [
-    { label: "Excel editor", icon: "table", className: "left-[6%] top-[470px] max-[900px]:left-[2%] max-[900px]:top-[395px]", delay: 0 },
-    { label: "Barcode scanning", icon: "bar", className: "right-[7%] top-[520px] max-[900px]:right-[2%] max-[900px]:top-[475px]", delay: 1.2 },
+    chips: [
+    { label: "Excel editor", icon: "table", className: "left-[6%] top-[470px] max-[900px]:left-[3%] max-[900px]:top-[598px]", delay: 0 },
+    { label: "Barcode scanning", icon: "bar", className: "right-[7%] top-[520px] max-[900px]:right-[3%] max-[900px]:top-[52px]", delay: 1.2 },
     { label: "Timetables", icon: "clock", className: "left-[22%] top-[600px] max-[900px]:hidden", delay: 2.1 },
   ],
   phone: { handle: "futurecraft_apps", headline: ["SHEET", "DONE!"] },

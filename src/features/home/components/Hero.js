@@ -14,9 +14,14 @@ export default function Hero() {
 
       <Navbar />
 
-      <div className="relative h-[720px] max-[900px]:h-[600px]">
-        <div className={`absolute left-[3%] top-5 text-teal ${word} ${rise}`}>{hero.titleTop}</div>
-        <div className={`absolute right-[3%] top-[250px] text-ink max-[900px]:top-[225px] ${word} ${rise} [animation-delay:.2s]`}>
+      <div className="relative h-[720px] max-[900px]:h-[650px]">
+        {/* IDEAS / APPS sit BEHIND the phone (z-[1] vs the phone's z-[2]) */}
+        <div className={`absolute left-[3%] top-5 z-[1] text-teal max-[900px]:top-3 ${word} ${rise}`}>
+          {hero.titleTop}
+        </div>
+        <div
+          className={`absolute right-[3%] top-[250px] z-[1] text-ink max-[900px]:right-[4%] max-[900px]:top-[500px] ${word} ${rise} [animation-delay:.2s]`}
+        >
           {hero.titleBottom}
         </div>
 
@@ -31,7 +36,7 @@ export default function Hero() {
         {hero.chips.map((chip) => (
           <div
             key={chip.label}
-            className={`absolute z-[3] flex animate-bob items-center gap-2.5 rounded-[20px] bg-white px-[18px] py-3 font-bold max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-sm shadow-[0_14px_30px_rgba(11,27,31,.18)] ${chip.className}`}
+            className={`absolute z-[3] flex animate-bob items-center gap-2.5 rounded-[20px] bg-white px-[18px] py-3 font-bold shadow-[0_14px_30px_rgba(11,27,31,.18)] max-[900px]:px-3 max-[900px]:py-2 max-[900px]:text-sm ${chip.className}`}
             style={{ animationDelay: `${chip.delay}s` }}
           >
             <Icon name={chip.icon} size={24} color="#0f4c57" />
@@ -39,7 +44,7 @@ export default function Hero() {
           </div>
         ))}
 
-        <div className="absolute left-1/2 top-[60px] z-[2] box-border h-[620px] w-[300px] animate-fl overflow-hidden rounded-[46px] border-[10px] border-ink bg-[linear-gradient(180deg,#0b3a44,#2a8a94)] shadow-[0_40px_80px_rgba(11,27,31,.35)] max-[900px]:h-[470px] max-[900px]:w-[230px]">
+        <div className="absolute left-1/2 top-[60px] z-[2] box-border h-[620px] w-[300px] animate-fl overflow-hidden rounded-[46px] border-[10px] border-ink bg-[linear-gradient(180deg,#0b3a44,#2a8a94)] shadow-[0_40px_80px_rgba(11,27,31,.35)] max-[900px]:top-[120px] max-[900px]:h-[470px] max-[900px]:w-[230px]">
           <div className="mx-auto my-3 h-[22px] w-[90px] rounded-full bg-ink" />
           <div className="px-[22px] py-[18px] text-[13px] font-semibold text-white">{hero.phone.handle}</div>
           <div className="px-[22px] font-display text-[74px] leading-[.95] text-[#f4f7f7]">
@@ -57,7 +62,9 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-[620px] px-8 pb-[90px] text-center max-[900px]:px-6 max-[900px]:pb-14">
-        <p className={`m-0 mb-7 text-[19px] leading-[1.55] text-[#2a2150] max-[640px]:text-[17px] ${rise} [animation-delay:.4s]`}>{hero.intro}</p>
+        <p className={`m-0 mb-7 text-[19px] leading-[1.55] text-[#2a2150] max-[640px]:text-[17px] ${rise} [animation-delay:.4s]`}>
+          {hero.intro}
+        </p>
         <Button href={hero.cta.href}>{hero.cta.label}</Button>
       </div>
     </section>

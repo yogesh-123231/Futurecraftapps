@@ -6,7 +6,8 @@ import TableMock from "./mocks/TableMock";
 import MoreDock from "./MoreDock";
 
 const mocks = { excel: ExcelMock, scan: ScanMock, table: TableMock };
-const chipSpots = ["left-[0%] top-[10%]", "right-[0%] top-[38%]", "left-[4%] bottom-[6%]"];
+// floating tags sit around the phone, never on top of it
+const chipSpots = ["left-[2%] top-[10%]", "right-[0%] top-[36%]", "left-[3%] bottom-[8%]"];
 
 /** Reveal-on-scroll on desktop; plain wrapper inside the mobile slider. */
 function Rise({ slide, delay = 0, className = "", children }) {
@@ -29,7 +30,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
 
   const articleClass = slide
     ? "absolute inset-0 flex flex-col overflow-hidden rounded-[28px] p-5"
-    : "sticky grid h-[calc(100svh-190px)] max-h-[760px] min-h-[540px] grid-cols-[1.05fr_1fr] gap-6 overflow-hidden rounded-[40px] p-[clamp(20px,4svh,44px)] shadow-[0_-24px_60px_rgba(0,0,0,.45)] [transform:translateZ(0)]";
+    : "sticky grid h-[calc(100svh-150px)] max-h-[800px] min-h-[560px] grid-cols-[1.05fr_1fr] gap-8 overflow-hidden rounded-[40px] p-[clamp(28px,4.5svh,52px)] shadow-[0_-24px_60px_rgba(0,0,0,.45)] [transform:translateZ(0)]";
 
   return (
     <article
@@ -37,7 +38,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
       style={{
         background: theme.bg,
         color: theme.ink,
-        ...(slide ? {} : { top: `${96 + index * 20}px`, zIndex: index + 1 }),
+        ...(slide ? {} : { top: `${84 + index * 16}px`, zIndex: index + 1 }),
       }}
     >
       {slide && (
@@ -49,7 +50,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
         </div>
       )}
 
-      {/* ---------- copy ---------- */}
+      {/* ---------- copy: three groups with even spacing ---------- */}
       <div className={`relative z-[2] flex flex-col ${slide ? "" : "justify-center"}`}>
         <Rise slide={slide}>
           <span
@@ -58,36 +59,36 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
           >
             0{index + 1} / 0{total}
           </span>
-          <div className={`flex items-center gap-3 ${slide ? "mt-3" : "mt-4"}`}>
+          <div className={`flex items-center gap-3 ${slide ? "mt-3" : "mt-5"}`}>
             <div
-              className={`flex shrink-0 items-center justify-center rounded-2xl ${slide ? "h-11 w-11" : "h-12 w-12"}`}
+              className={`flex shrink-0 items-center justify-center rounded-2xl ${slide ? "h-11 w-11" : "h-14 w-14"}`}
               style={{ background: theme.accent }}
             >
-              <Icon name={app.icon} size={slide ? 24 : 28} color="#fff" />
+              <Icon name={app.icon} size={slide ? 24 : 30} color="#fff" />
             </div>
             <h3
               className={`m-0 font-display font-normal leading-none ${
-                slide ? "text-[clamp(44px,15vw,64px)]" : "text-[clamp(44px,min(7vw,10svh),96px)]"
+                slide ? "text-[clamp(44px,15vw,64px)]" : "text-[clamp(52px,min(7vw,11svh),100px)]"
               }`}
             >
               {app.name}
             </h3>
           </div>
-          <p className={`mb-0 mt-2 font-bold ${slide ? "text-base" : "text-lg"}`}>{app.tagline}</p>
+          <p className={`mb-0 mt-3 font-bold ${slide ? "text-base" : "text-xl"}`}>{app.tagline}</p>
           <p
-            className={`m-0 mt-2.5 ${
-              slide ? "line-clamp-4 text-[14px] leading-[1.5]" : "max-w-[540px] text-[15.5px] leading-[1.55]"
+            className={`m-0 mt-3 ${
+              slide ? "line-clamp-4 text-[14px] leading-[1.5]" : "max-w-[560px] text-[16px] leading-[1.6]"
             }`}
           >
             {app.longDescription}
           </p>
         </Rise>
 
-        <Rise slide={slide} delay={120} className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 max-[900px]:mt-3">
+        <Rise slide={slide} delay={120} className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 max-[900px]:mt-3">
           <div className="whitespace-nowrap">
             <CountUp
               value={app.downloads}
-              className={`font-display leading-none ${slide ? "text-[34px]" : "text-[clamp(36px,6svh,52px)]"}`}
+              className={`font-display leading-none ${slide ? "text-[34px]" : "text-[clamp(40px,6.5svh,56px)]"}`}
             />
             <span className="ml-2 text-sm font-bold">downloads</span>
           </div>
@@ -95,7 +96,7 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
             href={app.playUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-white transition-transform duration-200 hover:scale-105"
+            className="inline-flex items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[15px] font-bold text-white transition-transform duration-200 hover:scale-105"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 3l15 9-15 9z" fill="#c6f432" />
@@ -120,12 +121,12 @@ export default function AppPanel({ app, index, total, variant = "stack" }) {
         <div className="relative flex min-h-0 items-center justify-center">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute select-none font-display text-[min(440px,52svh)] leading-none text-transparent [-webkit-text-stroke:3px_rgba(11,27,31,.16)]"
+            className="pointer-events-none absolute select-none font-display text-[min(460px,54svh)] leading-none text-transparent [-webkit-text-stroke:3px_rgba(11,27,31,.16)]"
           >
             {app.letter}
           </div>
-          <Sparkle size={36} color={theme.accent} className="right-[8%] top-[4%]" />
-          <Sparkle size={22} color={theme.ink} className="bottom-[4%] right-[22%]" />
+          <Sparkle size={36} color={theme.accent} className="right-[6%] top-[4%]" />
+          <Sparkle size={22} color={theme.ink} className="bottom-[4%] right-[18%]" />
           {app.features.map((f, i) => (
             <div
               key={f}

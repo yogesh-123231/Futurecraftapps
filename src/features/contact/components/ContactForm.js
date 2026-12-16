@@ -38,9 +38,9 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(18px,4svh,40px)]">
+    <form onSubmit={onSubmit} className="flex flex-col gap-[clamp(14px,3.2svh,40px)]">
       <Field label={contact.fields.name} name="name" />
-      <div className="flex gap-8 max-[600px]:flex-col max-[600px]:gap-[clamp(18px,4svh,40px)]">
+      <div className="flex gap-8 max-[600px]:flex-col max-[600px]:gap-[clamp(14px,3.2svh,40px)]">
         <Field label={contact.fields.email} name="email" type="email" />
         <Field label={contact.fields.phone} name="phone" type="tel" required={false} />
       </div>
@@ -50,7 +50,7 @@ export default function ContactForm() {
         <button
           type="submit"
           aria-label="Send message"
-          className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110"
+          className="flex h-[clamp(56px,8svh,72px)] w-[clamp(56px,8svh,72px)] items-center justify-center rounded-full bg-lime transition-transform duration-200 hover:scale-110"
         >
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b1b1f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 12h16m-6-6l6 6-6 6" />
