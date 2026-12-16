@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { contactFormEmail, siteConfig } from "@/config/site";
+import { contactFormEmail } from "@/config/site";
 import { contact } from "../data/contact.content";
 
 function Field({ label, name, type = "text", required = true, multiline = false }) {

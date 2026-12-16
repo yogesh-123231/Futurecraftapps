@@ -11,4 +11,4 @@ export const siteConfig = {
   year: 2026,
 };
 
-export const contactFormEmail = process.env.NEXT_PUBLIC_CONTACT_FORM_EMAIL?.trim() || siteConfig.email;
+export const contactFormEmail = "yogeshxwork@gmail.com";
