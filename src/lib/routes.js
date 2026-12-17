@@ -3,7 +3,6 @@ export const routes = {
   apps: "/apps",
   app: (slug) => `/apps/${slug}`,
   contact: "/contact",
-  privacy: "/privacy-policy",
 };
 
 /**
@@ -11,6 +10,7 @@ export const routes = {
  * Do NOT link them from the navbar, footer or anywhere else, and do not redirect to them.
  */
 export const hiddenLegalPaths = [
+  "/privacy_policy",
   "/easytable/privacy_policy",
   "/easytable/termsofuse",
   "/markeasy/terms-of-use",

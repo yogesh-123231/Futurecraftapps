@@ -66,19 +66,19 @@ Rules: pages stay thin; features import other features only via their `index.js`
 Path alias: `@/*` -> `src/*`.
 
 ## 5b. Hidden legal pages (IMPORTANT)
-Six routes exist only as direct URLs for app-store listings, mirroring the old site: `/easytable/privacy_policy`, `/easytable/termsofuse`, `/markeasy/terms-of-use`, `/markeasy/privacy-policy`, `/shiftwise/privacy-policy`, `/shiftwise/termsofuse`. Content lives in `features/legal/data/legal.content.js`. EasyTable terms use the shared terms template dated 27 March 2025. Legal headers and body content use the Navbar container (1280px maximum with 32px side padding, 16px at 640px and below). Body text is left-aligned, capped at 820px and preserves line breaks. **Never link them from the navbar, footer or anywhere, and never redirect to them.** The list is documented in `lib/routes.js` (`hiddenLegalPaths`).
+The company privacy policy (`company-privacy`) is available directly at `/privacy_policy`. Six other direct URLs serve app-store listings, mirroring the old site: `/easytable/privacy_policy`, `/easytable/termsofuse`, `/markeasy/terms-of-use`, `/markeasy/privacy-policy`, `/shiftwise/privacy-policy`, `/shiftwise/termsofuse`. Content lives in `features/legal/data/legal.content.js`. EasyTable terms use the shared terms template dated 27 March 2025. Legal headers and body content use the Navbar container (1280px maximum with 32px side padding, 16px at 640px and below). Body text is left-aligned, capped at 820px and preserves line breaks. **Never link them from the navbar, footer or anywhere, and never redirect to them.** The list is documented in `lib/routes.js` (`hiddenLegalPaths`).
 
 ## 5c. Responsive rules
 Breakpoints: `max-[900px]` = tablet/mobile layout, `max-[640px]` = small phones. Use `svh` (not `vh`) for full-screen sections. CSS switches between desktop and mobile layouts for apps and testimonials. Neither mobile section pins to the viewport.
 
 ## 6. Status
-Done: structure, Hero, Marquee, Apps stack, Stats, About, Testimonials stage, Contact section, Footer, starter pages (`/apps`, `/apps/[slug]`, `/contact`, `/privacy-policy`).
+Done: structure, Hero, Marquee, Apps stack, Stats, About, Testimonials stage, Contact section, Footer, starter pages (`/apps`, `/apps/[slug]`, `/contact`).
 Verified with `npm run build` and `npm run lint` (clean). Not yet visually QA'd in a browser by the AI; check spacing at 1440px and mobile.
 
 ## 7. TODO / next
 - Replace CSS phone screens with real app screenshots (`public/images/apps/*`) if desired.
 - Verify Web3Forms delivery on first use.
-- Privacy policy text; SEO/OG image; analytics.
+- SEO/OG image and analytics.
 - Mobile polish pass; optional page-load intro animation; optional nav scroll-spy.
 
 ## 8. How to continue
